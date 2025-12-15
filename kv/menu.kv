@@ -1,0 +1,74 @@
+#:import ButtonBehavior kivy.uix.behaviors.ButtonBehavior
+
+<Card@ButtonBehavior+BoxLayout>:
+    orientation: "horizontal"
+    padding: 12
+    spacing: 12
+    size_hint_y: None
+    height: 130
+    canvas.before:
+        Color:
+            rgba: (0.957, 0.780, 0.765, 1) if self.state == "down" else (0.984, 0.918, 0.918, 1)
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [16]
+
+<MenuScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: 0
+        spacing: 0
+        canvas.before:
+            Color:
+                rgba: 1, 1, 1, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        BoxLayout:
+            size_hint_y: None
+            height: 60
+            padding: 16, 10
+            spacing: 10
+            canvas.before:
+                Color:
+                    rgba: 0.882, 0.024, 0.0, 1
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            Label:
+                text: "Mi Pastelería"
+                font_size: 22
+                bold: True
+                color: 1, 1, 1, 1
+                halign: "left"
+                valign: "middle"
+                text_size: self.size
+
+        BoxLayout:
+            orientation: "vertical"
+            padding: 16
+            spacing: 12
+
+            Label:
+                text: "Elige tu postre"
+                font_size: 16
+                color: 0.42, 0.42, 0.42, 1
+                size_hint_y: None
+                height: 28
+
+            ScrollView:
+                do_scroll_x: False
+                bar_width: 8
+
+                GridLayout:
+                    id: cards_box      # 👈 ESTE ES EL CONTENEDOR VACÍO
+                    cols: 1
+                    spacing: 12
+                    padding: 2
+                    size_hint_y: None
+                    size_hint_x: 1
+                    width: self.parent.width
+                    height: self.minimum_height

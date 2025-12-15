@@ -1,0 +1,162 @@
+<RecipeScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: 0
+        spacing: 0
+
+        # ================= HEADER ROJO =================
+        BoxLayout:
+            size_hint_y: None
+            height: 60
+            padding: 12, 10
+            spacing: 8
+            canvas.before:
+                Color:
+                    rgba: 0.882, 0.024, 0.0, 1   # #E10600
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            # Botón atrás con imagen
+            Button:
+                size_hint_x: None
+                width: 44
+                background_normal: "assets/atras.png"
+                background_down: "assets/atras.png"
+                background_color: 1, 1, 1, 1
+                border: 0, 0, 0, 0
+                on_press: root.go_back()
+
+            # Título centrado
+            Label:
+                text: root.recipe_title
+                font_size: 22
+                color: 1, 1, 1, 1
+                bold: True
+                halign: "center"
+                valign: "middle"
+                text_size: self.size
+
+            # Espaciador para centrar el título
+            Widget:
+                size_hint_x: None
+                width: 44
+
+        # ================= CONTENIDO =================
+        BoxLayout:
+            orientation: "vertical"
+            padding: 16
+            spacing: 12
+            canvas.before:
+                Color:
+                    rgba: 1, 1, 1, 1
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            Image:
+                source: root.recipe_image
+                size_hint_y: None
+                height: 200
+                allow_stretch: True
+                keep_ratio: True
+
+            Label:
+                text: "Ingredientes"
+                font_size: 18
+                color: 0.42, 0.42, 0.42, 1
+                size_hint_y: None
+                height: 28
+
+            # ===== Agregar ingrediente =====
+            BoxLayout:
+                size_hint_y: None
+                height: 44
+                spacing: 8
+
+                TextInput:
+                    id: new_ing
+                    hint_text: "Agregar ingredientes"
+                    multiline: False
+                    foreground_color: 0,0,0,1
+                    background_normal: ""
+                    background_active: ""
+                    background_color: 0.95,0.95,0.95,1
+                    cursor_color: 0,0,0,1
+
+                Button:
+                    text: "Agregar"
+                    size_hint_x: None
+                    width: 110
+                    background_normal: ""
+                    background_color: 0.882, 0.024, 0.0, 1
+                    color: 1,1,1,1
+                    on_press: root.add_ingredient(new_ing.text)
+
+            ScrollView:
+                do_scroll_x: False
+                bar_width: 6
+
+                GridLayout:
+                    id: ingredients_box
+                    cols: 1
+                    spacing: 12
+                    padding: 6
+                    size_hint_y: None
+                    height: self.minimum_height
+
+        # ================= FOOTER =================
+        BoxLayout:
+            orientation: "vertical"
+            padding: 16
+            spacing: 10
+            size_hint_y: None
+            height: 155
+            canvas.before:
+                Color:
+                    rgba: 1, 1, 1, 1
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            BoxLayout:
+                size_hint_y: None
+                height: 36
+
+                Label:
+                    text: "Total"
+                    font_size: 20
+                    color: 0.42, 0.42, 0.42, 1
+                    halign: "left"
+                    valign: "middle"
+                    text_size: self.size
+
+                # ✅ ESTE ES EL LABEL QUE SE ACTUALIZA DESDE recipe.py
+                Label:
+                    id: total_value
+                    text: "S/ 0.00"
+                    font_size: 20
+                    color: 0.42, 0.42, 0.42, 1
+                    halign: "right"
+                    valign: "middle"
+                    text_size: self.size
+
+            Button:
+                text: "Calcular"
+                font_size: 20
+                background_normal: ""
+                background_color: 0.882, 0.024, 0.0, 1
+                color: 1,1,1,1
+                size_hint_y: None
+                height: 52
+                on_press: root.calculate_total()
+
+            Button:
+                text: "Limpiar"
+                font_size: 17
+                background_normal: ""
+                background_color: 0.9, 0.9, 0.9, 1
+                color: 0,0,0,1
+                size_hint_y: None
+                height: 42
+                on_press: root.clear_prices()
